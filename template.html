@@ -3,12 +3,30 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AdsPower Drain Checker · Hippie</title>
+<meta name="description" content="Check public wallet addresses against 34,690 senders from the January 2025 and December 2026 drain datasets. Free, local and open source.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://ethippie.github.io/adspower-drain-checker/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ethippie.github.io/adspower-drain-checker/">
+<meta property="og:title" content="AdsPower Drain Checker · Hippie">
+<meta property="og:description" content="34,690 sender addresses. Two waves. Check your public addresses locally.">
+<meta property="og:image" content="https://ethippie.github.io/adspower-drain-checker/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hippie AdsPower Drain Checker. 34,690 sender addresses. Local checks, no wallet connection.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Ethippie">
+<meta name="twitter:title" content="AdsPower Drain Checker · Hippie">
+<meta name="twitter:description" content="34,690 sender addresses. Two waves. Check your public addresses locally.">
+<meta name="twitter:image" content="https://ethippie.github.io/adspower-drain-checker/social-preview.png">
+<meta name="twitter:image:alt" content="Hippie AdsPower Drain Checker. 34,690 sender addresses. Local checks, no wallet connection.">
+
 <style>
 *{box-sizing:border-box}body{background:#101618;color:#faf8ee;margin:0 auto;width:min(1080px,91%);font:17px/1.48 -apple-system,BlinkMacSystemFont,Arial,sans-serif;--red:#ff613f;--line:#354044;--mute:#b3bfc1}
 header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header,footer,.tag,label,button,summary,small{font:600 13px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.045em}
 header,footer{padding:21px 0;border-bottom:1px solid var(--line)}footer{border:0;padding-bottom:38px}
-strong,.tag,header b,footer b{color:var(--red)}header b{font-size:17px}
+a{color:var(--red);text-underline-offset:3px}strong,.tag,header b,footer b{color:var(--red)}header b{font-size:17px}
 section{display:grid;grid-template-columns:1fr 32%;align-items:center;padding:30px 0;gap:14px}
 h1{font-size:clamp(48px,7vw,86px);line-height:.99;letter-spacing:-.055em;margin:19px 0}
 p,small,footer,header{color:var(--mute)}p{max-width:620px;margin:10px 0}
@@ -52,7 +70,7 @@ RECIPIENTS
 </details>
 <details><summary>Privacy &amp; offline use</summary><p>This file contains the lookup table. It hashes your input locally with SHA-256 and compares it with the table. The page has no analytics, sends no requests during the check and writes nothing to browser storage. You can open the downloaded HTML file offline in Chrome. Use a trusted browser without extensions if your address list is sensitive.</p></details>
 </main>
-<footer><b>@Ethippie</b><span>On-chain. Online. On a mission.</span></footer>
+<footer><a href="https://x.com/Ethippie" rel="noopener noreferrer" target="_blank">@Ethippie</a><a href="https://github.com/Ethippie/adspower-drain-checker" rel="noopener noreferrer" target="_blank">Source code ↗</a><span>On-chain. Online. On a mission.</span></footer>
 <script id="data" type="application/json">DATABASE</script>
 <script>
 const el=id=>document.getElementById(id),inp=el('input'),out=el('result');
