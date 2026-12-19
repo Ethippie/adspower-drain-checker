@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdsPower Drain Checker · Hippie</title>
+<style>
+*{box-sizing:border-box}body{background:#101618;color:#faf8ee;margin:0 auto;width:min(1080px,91%);font:17px/1.48 -apple-system,BlinkMacSystemFont,Arial,sans-serif;--red:#ff613f;--line:#354044;--mute:#b3bfc1}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer,.tag,label,button,summary,small{font:600 13px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.045em}
+header,footer{padding:21px 0;border-bottom:1px solid var(--line)}footer{border:0;padding-bottom:38px}
+strong,.tag,header b,footer b{color:var(--red)}header b{font-size:17px}
+section{display:grid;grid-template-columns:1fr 32%;align-items:center;padding:30px 0;gap:14px}
+h1{font-size:clamp(48px,7vw,86px);line-height:.99;letter-spacing:-.055em;margin:19px 0}
+p,small,footer,header{color:var(--mute)}p{max-width:620px;margin:10px 0}
+canvas{width:100%;display:block}figure{margin:0;text-align:center}figcaption{font-size:14px;color:var(--mute);margin-top:5px}
+article{border-block:1px solid var(--line);padding:22px 0}
+textarea,pre{font:15px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;white-space:pre-wrap;width:100%}
+textarea{background:#192124;border:1px solid #475559;padding:15px;color:inherit;resize:vertical;display:block;margin:12px 0;border-radius:6px}
+textarea::placeholder{color:#9ba9ad}button,summary{cursor:pointer}button{border:0;background:transparent;color:inherit;padding:12px 6px}
+#go{background:var(--red);color:#101618;padding:14px 22px;border-radius:5px;font-weight:800}button:hover,summary:hover{color:var(--red)}#go:hover{background:#ff8769}
+:focus-visible{outline:2px solid #ffd1b6;outline-offset:3px}
+pre{margin:18px 0 0;border-left:3px solid var(--red);padding:12px 16px;background:#1a2225;max-height:55vh;overflow:auto}pre:empty{display:none}
+details{padding:18px 0;border-bottom:1px solid var(--line)}details p{max-width:790px;font-size:15px}code{display:block;overflow-wrap:anywhere;font-size:14px}summary{font-size:14px}
+@media(max-width:680px){section{display:block;position:relative;padding:24px 0 12px}figure{position:absolute;top:56px;right:0;width:24%}figcaption{display:none}h1{font-size:9.6vw}header,footer,small,.tag{font-size:11px}p{font-size:15px}textarea{font-size:16px}article{padding:16px 0}#go{width:100%}.row{gap:4px}header b{font-size:14px}}
+</style>
+<body>
+<header><b>HIPPIE &nbsp; / &nbsp; ON-CHAIN</b><span>RESEARCH &nbsp; 002</span></header>
+<main>
+<section>
+<div><div class="tag">INVESTIGATION 002 &nbsp; / &nbsp; DEC 18, 2026</div>
+<h1>AdsPower<br>Drain Checker</h1>
+<p>Did your address show up in either wave? Check it against <strong>34,690 sender addresses</strong> from January 2025 and December 2026.</p>
+<p>The check runs in your browser. No wallet connection or signature required.</p></div>
+<figure><canvas id="dots" width="920" height="920" aria-label="5,327 of 13,948 December senders also appeared in January in the original direct transfer sample"></canvas><figcaption><strong>38.2%</strong> appeared in both waves<br>Original December sample</figcaption></figure>
+</section>
+<article>
+<div class="row"><label for="input">PUBLIC EVM ADDRESSES</label><button id="demo">Try an example ↘</button></div>
+<textarea id="input" rows="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Paste one public 0x address per line" aria-describedby="warn"></textarea>
+<div class="row"><small id="warn">Never paste private keys or seed phrases.</small><button id="clear">Clear</button><button id="go">CHECK ADDRESSES &nbsp; →</button></div>
+<pre id="result" role="status" aria-live="polite"></pre>
+<p>A match alone can’t prove theft. A clean result can’t tell you whether your keys were exposed.</p>
+</article>
+<details><summary>What does a match mean?</summary>
+<p>Your address appears as the sender in a transfer record to one of the addresses below. Check the transaction hash in the relevant block explorer. Verify the asset, amount and transaction initiator. Anyone can create misleading token events.</p>
+<p>This snapshot can’t establish who controlled an address, how a key was exposed or whether the same people were behind both incidents. It doesn’t monitor new transactions.</p></details>
+<details><summary>Why are the numbers different from the thread?</summary>
+<p>Each dot represents one of 13,948 December senders in the original direct native transfer sample for 0xfed4…3408. The 5,327 orange dots also sent native funds to a January address.</p>
+<p>The checker includes two more December destinations and ERC-20 events. Across both periods, that gives 34,690 distinct sender addresses. These may include service wallets or multiple addresses belonging to one person.</p></details>
+<details><summary>Data coverage &amp; tracked addresses</summary>
+<p>Routescan snapshot · Jan 21–31, 2025 and Dec 17–18, 2026 (UTC). Latest included record on Dec 18 at 14:34:35 UTC. Coverage varies by network and recipient. Records include chain IDs 1, 43114, 5000 and 43111. Some suspected spam was filtered out. Token events remain unverified.</p>
+RECIPIENTS
+</details>
+<details><summary>Privacy &amp; offline use</summary><p>This file contains the lookup table. It hashes your input locally with SHA-256 and compares it with the table. The page has no analytics, sends no requests during the check and writes nothing to browser storage. You can open the downloaded HTML file offline in Chrome. Use a trusted browser without extensions if your address list is sensitive.</p></details>
+</main>
+<footer><b>@Ethippie</b><span>On-chain. Online. On a mission.</span></footer>
+<script id="data" type="application/json">DATABASE</script>
+<script>
+const el=id=>document.getElementById(id),inp=el('input'),out=el('result');
+const ctx=el('dots').getContext('2d');
+for(let i=0;i<13948;i++){
+ const a=i*2.39996323,r=449*Math.sqrt((i+.5)/13948);
+ ctx.fillStyle=i<5327?'#ff603c':'#54656d';
+ ctx.beginPath();ctx.arc(460+r*Math.cos(a),460+r*Math.sin(a),3,0,Math.PI*2);ctx.fill();
+}
+const db=JSON.parse(el('data').textContent);
+let run=0;
+inp.oninput=()=>{run++;out.textContent=''};
+el('clear').onclick=()=>{inp.value='';inp.oninput();inp.focus()};
+el('demo').onclick=()=>{
+ if(inp.value.trim()){out.textContent='Clear your list before trying the example.';return}
+ inp.value='0x5e3ee9259aa6cbf2caf2c072f5f5fb6db5820ba2';inp.oninput();return el('go').onclick()
+};
+el('go').onclick=async()=>{
+ const current=++run, list=inp.value.trim().toLowerCase().split(/[\s,;]+/);
+ if(list.some(x=>!/^0x[0-9a-f]{40}$/.test(x))){out.textContent='Check paused. Enter only public EVM addresses, each starting with 0x followed by 40 hex characters.';return}
+ const uniq=new Set(list),lines=[];let hits=0;
+ out.textContent='Checking locally…';
+ try{
+ for(const address of uniq){
+ if(run!==current)return;
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(address));
+ const key=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+ if(!db[key])continue;
+ hits++;lines.push('\n'+address);
+ for(const [date,id,to,kind,h] of db[key]){
+ const network=({'1':'Ethereum','43114':'Avalanche C-Chain','5000':'Mantle'})[id]||'Chain '+id;
+ lines.push(date+' UTC  /  '+network+'  /  '+(kind==='native'?'Native transfer':'Unverified ERC-20 event')+'\nTo  '+to+'\nTx  '+h+'\n');
+ }
+ }
+ if(run===current)out.textContent=(hits?'MATCH FOUND  /  '+hits+' of '+uniq.size+' unique addresses matched. Review each record below.':'NO MATCHES FOUND  /  Unique addresses checked: '+uniq.size+'. No matching transfers in this snapshot. Key exposure is still possible.')+'\n'+lines.join('\n');
+ }catch(e){if(run===current)out.textContent='Unable to check. Open the downloaded file in a current version of Chrome or use HTTPS.'}
+};
+</script></body></html>
